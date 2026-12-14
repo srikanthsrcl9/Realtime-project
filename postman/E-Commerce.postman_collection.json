@@ -1,0 +1,47 @@
+{
+  "info": {
+    "_postman_id": "7ca35a2a-a29d-4420-9a7f-9f4b51d388d2",
+    "name": "Shop E-Commerce API",
+    "description": "Spring Boot e-commerce API. Register or log in, then set the token collection variable. Admin credentials are configured by app.seed-admin-email and app.seed-admin-password.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{"key":"token","value":"{{token}}","type":"string"}]
+  },
+  "variable": [
+    {"key":"baseUrl","value":"http://localhost:8080"},
+    {"key":"token","value":""},
+    {"key":"productId","value":"1"},
+    {"key":"categoryId","value":"1"},
+    {"key":"orderId","value":"1"}
+  ],
+  "item": [
+    {"name":"Authentication","item":[
+      {"name":"Register customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Alex Customer\",\"email\":\"alex@example.com\",\"password\":\"Customer123!\"}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/auth/register"}},
+      {"name":"Login","event":[{"listen":"test","script":{"exec":["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"],"type":"text/javascript"}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"admin@example.com\",\"password\":\"Admin123!\"}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/auth/login"}}
+    ]},
+    {"name":"Catalog","item":[
+      {"name":"List products","request":{"method":"GET","url":"{{baseUrl}}/api/products"}},
+      {"name":"Search products","request":{"method":"GET","url":"{{baseUrl}}/api/products?q=headphones"}},
+      {"name":"List categories","request":{"method":"GET","url":"{{baseUrl}}/api/categories"}},
+      {"name":"Create category (admin)","request":{"method":"POST","body":{"mode":"raw","raw":"{\"name\":\"Books\",\"description\":\"Books and guides\"}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/categories"}},
+      {"name":"Create product (admin)","request":{"method":"POST","body":{"mode":"raw","raw":"{\"name\":\"Desk Lamp\",\"description\":\"Adjustable LED lamp\",\"price\":34.50,\"stock\":12,\"categoryId\":{{categoryId}}}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/products"}}
+    ]},
+    {"name":"Cart and checkout","item":[
+      {"name":"View cart","request":{"method":"GET","url":"{{baseUrl}}/api/cart"}},
+      {"name":"Add item","request":{"method":"POST","url":"{{baseUrl}}/api/cart/items/{{productId}}?quantity=1"}},
+      {"name":"Update quantity","request":{"method":"PUT","body":{"mode":"raw","raw":"{\"quantity\":2}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/cart/items/{{productId}}"}},
+      {"name":"Remove item","request":{"method":"DELETE","url":"{{baseUrl}}/api/cart/items/{{productId}}"}},
+      {"name":"Place order","request":{"method":"POST","url":"{{baseUrl}}/api/orders"}},
+      {"name":"My order history","request":{"method":"GET","url":"{{baseUrl}}/api/orders/my"}}
+    ]},
+    {"name":"Admin","item":[
+      {"name":"List users","request":{"method":"GET","url":"{{baseUrl}}/api/admin/users"}},
+      {"name":"List all orders","request":{"method":"GET","url":"{{baseUrl}}/api/orders"}},
+      {"name":"Update order status","request":{"method":"PATCH","body":{"mode":"raw","raw":"{\"status\":\"PROCESSING\"}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/orders/{{orderId}}/status"}},
+      {"name":"Update product (admin)","request":{"method":"PUT","body":{"mode":"raw","raw":"{\"name\":\"Wireless Headphones\",\"description\":\"Updated description\",\"price\":64.99,\"stock\":20,\"categoryId\":{{categoryId}}}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/products/{{productId}}"}},
+      {"name":"Delete product (admin)","request":{"method":"DELETE","url":"{{baseUrl}}/api/products/{{productId}}"}}
+    ]}
+  ]
+}
