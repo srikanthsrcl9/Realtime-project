@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.idea
+*.iml
+target
+database
+postman
+README.md
