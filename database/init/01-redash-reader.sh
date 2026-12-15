@@ -1,6 +1,4 @@
 #!/bin/bash
-set -eu
-
 escaped_password=$(printf '%s' "$REDASH_MYSQL_PASSWORD" | sed "s/'/''/g")
 
 mysql --protocol=socket -uroot -p"${MYSQL_ROOT_PASSWORD}" <<SQL
