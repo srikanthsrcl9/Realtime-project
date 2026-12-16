@@ -14,13 +14,13 @@ Copy-Item .env.example .env
 docker compose -f compose.yml up --build -d
 ```
 
-The Compose stack starts the app, MySQL, Redis, RabbitMQ, and Redash (with its separate PostgreSQL metadata database). Open:
+The Compose stack builds separate frontend (Nginx), backend (Spring Boot), and cart-service (Spring Boot) images. It also starts MySQL, Redis, RabbitMQ, and Redash (with its separate PostgreSQL metadata database). Open:
 
 - Storefront/API: `http://localhost:8080`
 - Redash: `http://localhost:5000`
 - RabbitMQ management: `http://localhost:15672`
 
-The app's port 8080 is published on all host interfaces. For remote access, use `http://<server-public-ip>:8080` and allow inbound TCP port 8080 only from trusted IP addresses in the host or cloud firewall. The other published service ports remain bound to localhost.
+The frontend's port 8080 is published on all host interfaces. Nginx serves the frontend and routes `/api/cart` to the cart service and other `/api` requests to the backend. The backend and cart service are only reachable on the Compose network. For remote access, use `http://<server-public-ip>:8080` and allow inbound TCP port 8080 only from trusted IP addresses in the host or cloud firewall. The other published service ports remain bound to localhost.
 
 The application creates/updates its MySQL schema via Hibernate and idempotently seeds a 15-product sample catalog across four categories, with locally served SVG images under `src/main/resources/static/images/products`. The same catalog is included in `database/schema.sql`. It also creates the configured local admin account if absent; use `APP_SEED_ADMIN_EMAIL` and `APP_SEED_ADMIN_PASSWORD` from `.env` to set its credentials. Public registration only assigns the CUSTOMER role.
 
@@ -28,7 +28,7 @@ Redash's `redash-init` service initializes its PostgreSQL metadata schema automa
 
 To stop the stack without removing persisted data, run `docker compose -f compose.yml down`. Do not use `down -v` unless you intend to delete the database and service data.
 
-For running the app outside Compose, install Java 17 and Maven 3.8+, run MySQL, Redis, and RabbitMQ separately, and configure the corresponding `DB_*`, `REDIS_*`, and `RABBITMQ_*` environment variables before `mvn spring-boot:run`.
+For running the backend outside Compose, install Java 17 and Maven 3.8+, run MySQL, Redis, and RabbitMQ separately, and configure the corresponding `DB_*`, `REDIS_*`, and `RABBITMQ_*` environment variables before `mvn spring-boot:run`. The default Spring profile is `backend`; use `SPRING_PROFILES_ACTIVE=cart` and a separate `SERVER_PORT` to run the cart API separately.
 
 ## Redis and RabbitMQ
 
@@ -60,7 +60,9 @@ src/main/resources/
 database/schema.sql
 database/init/  MySQL initialization for the Redash read-only account
 postman/E-Commerce.postman_collection.json
-Dockerfile
+Dockerfile                 Backend and cart image targets
+Dockerfile.frontend        Nginx frontend image
+nginx/default.conf         Frontend API routing
 compose.yml
 .env.example
 ```
@@ -78,9 +80,9 @@ All responses and request bodies use JSON unless noted. Send `Authorization: Bea
 | POST / PUT / DELETE | `/api/products[/{id}]` | ADMIN | Manage products |
 | GET | `/api/categories` | Public | List categories |
 | POST / PUT / DELETE | `/api/categories[/{id}]` | ADMIN | Manage categories |
-| GET | `/api/cart` | CUSTOMER | View current cart |
-| POST | `/api/cart/items/{productId}?quantity=1` | CUSTOMER | Add quantity to cart |
-| PUT / DELETE | `/api/cart/items/{productId}` | CUSTOMER | Update quantity (`{"quantity":2}`) / remove item |
+| GET | `/api/cart` | CUSTOMER | View current cart (cart service) |
+| POST | `/api/cart/items/{productId}?quantity=1` | CUSTOMER | Add quantity to cart (cart service) |
+| PUT / DELETE | `/api/cart/items/{productId}` | CUSTOMER | Update quantity (`{"quantity":2}`) / remove item (cart service) |
 | POST | `/api/orders` | CUSTOMER | Place order from cart and decrement inventory |
 | GET | `/api/orders/my` | CUSTOMER | Customer order history |
 | GET | `/api/orders` | ADMIN | View every order |

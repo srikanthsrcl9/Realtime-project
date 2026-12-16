@@ -4,6 +4,7 @@ import com.example.shop.dto.ApiDtos.*;
 import com.example.shop.service.CartOrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -14,6 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/orders")
 @RequiredArgsConstructor
+@Profile("backend")
 public class OrderController {
     private final CartOrderService service;
 
