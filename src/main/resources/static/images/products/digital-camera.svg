@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Digital camera">
+  <rect width="400" height="320" rx="24" fill="#ece6df"/>
+  <path d="M102 112h49l18-27h62l18 27h49q16 0 16 17v102q0 16-16 16H102q-16 0-16-16V129q0-17 16-17z" fill="#414b50"/>
+  <rect x="111" y="127" width="178" height="99" rx="12" fill="#5d696d"/>
+  <circle cx="200" cy="177" r="47" fill="#d9e3df"/>
+  <circle cx="200" cy="177" r="35" fill="#528c91"/>
+  <circle cx="200" cy="177" r="21" fill="#253b46"/>
+  <circle cx="123" cy="105" r="7" fill="#efb25e"/>
+  <text x="200" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#414b50">DIGITAL CAMERA</text>
+</svg>

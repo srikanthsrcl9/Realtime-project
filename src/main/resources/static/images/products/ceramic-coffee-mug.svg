@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Ceramic coffee mug">
+  <rect width="400" height="320" rx="24" fill="#f4ead8"/>
+  <path d="M115 111h145v99q0 44-44 44h-57q-44 0-44-44z" fill="#d18a58"/>
+  <path d="M260 132h22q34 0 34 33t-34 34h-22" fill="none" stroke="#a8643d" stroke-width="16"/>
+  <ellipse cx="187" cy="111" rx="72" ry="15" fill="#f1c99b"/>
+  <path d="M156 92q-14-20 0-39M188 92q-14-20 0-39M219 92q-14-20 0-39" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <text x="200" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#65432c">CERAMIC COFFEE MUG</text>
+</svg>

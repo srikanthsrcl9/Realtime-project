@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Yoga mat">
+  <rect width="400" height="320" rx="24" fill="#e7e5f1"/>
+  <path d="M107 105h176v108H107z" fill="#7770a7"/>
+  <path d="M107 105h176v108H107z" fill="none" stroke="#514b80" stroke-width="8"/>
+  <ellipse cx="109" cy="159" rx="26" ry="54" fill="#514b80"/>
+  <ellipse cx="109" cy="159" rx="12" ry="39" fill="#bbb5dc"/>
+  <path d="M151 133h93M151 159h93M151 185h93" stroke="#aaa4d0" stroke-width="5" stroke-linecap="round"/>
+  <text x="200" y="277" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#49436f">YOGA MAT</text>
+</svg>

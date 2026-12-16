@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Desk organizer">
+  <rect width="400" height="320" rx="24" fill="#e8e9df"/>
+  <path d="M94 165h212v82H94z" fill="#927357"/>
+  <path d="M108 165v-36h53v36M170 165v-65h48v65M226 165v-48h65v48" fill="#c6aa83" stroke="#806648" stroke-width="5"/>
+  <path d="M127 132l9-65 10 2-4 63M188 101l8-40 9 2-4 38M249 119l5-54 10 1-4 53" stroke="#4c7083" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 189h43M179 189h34M234 189h51" stroke="#ead8bd" stroke-width="6" stroke-linecap="round"/>
+  <text x="200" y="291" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#594936">DESK ORGANIZER</text>
+</svg>

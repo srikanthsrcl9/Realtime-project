@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Reusable water bottle">
+  <rect width="400" height="320" rx="24" fill="#e0edf1"/>
+  <path d="M168 83h64v28l21 24v111q0 19-19 19h-68q-19 0-19-19V135l21-24z" fill="#4c91a0"/>
+  <path d="M168 83h64v28h-64z" fill="#286a79"/>
+  <path d="M164 154h72v78q0 13-13 13h-46q-13 0-13-13z" fill="#75b6bd"/>
+  <path d="M178 169h44M178 187h44" stroke="#d7f0eb" stroke-width="6" stroke-linecap="round"/>
+  <path d="M179 65h42v18h-42z" fill="#286a79"/>
+  <text x="200" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#285965">WATER BOTTLE</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Indoor planter">
+  <rect width="400" height="320" rx="24" fill="#e3efe4"/>
+  <path d="M199 178c-44-28-39-69 1-93 33 32 30 65-1 93zM201 166c41-46 75-34 82-2-29 31-57 28-82 2zM192 153c-42-42-78-30-81 4 27 30 56 26 81-4z" fill="#4d8c62"/>
+  <path d="M199 202V94M196 170l-48-36M204 171l51-37" fill="none" stroke="#36724b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M130 190h140l-17 74q-3 13-18 13h-70q-15 0-18-13z" fill="#bd7655"/>
+  <path d="M122 187h156v20H122z" fill="#d18e6d"/>
+  <text x="200" y="303" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#315c3e">INDOOR PLANTER</text>
+</svg>

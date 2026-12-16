@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Smart watch">
+  <rect width="400" height="320" rx="24" fill="#e4edf7"/>
+  <path d="M166 47h68l13 69h-94zM153 204h94l-13 69h-68z" fill="#5b7598"/>
+  <rect x="125" y="96" width="150" height="130" rx="30" fill="#26374c"/>
+  <rect x="139" y="110" width="122" height="102" rx="20" fill="#9cd5c7"/>
+  <circle cx="200" cy="161" r="32" fill="#f8f2d8"/>
+  <path d="M200 137v25l18 11" fill="none" stroke="#26374c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="200" cy="162" r="5" fill="#26374c"/>
+  <text x="200" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#26374c">SMART WATCH</text>
+</svg>

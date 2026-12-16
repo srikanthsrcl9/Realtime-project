@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Travel backpack">
+  <rect width="400" height="320" rx="24" fill="#e6eee6"/>
+  <path d="M145 105q0-48 55-48t55 48v20h22q18 0 18 19v98q0 16-17 16H122q-17 0-17-16v-98q0-19 18-19h22z" fill="#527b63"/>
+  <path d="M166 113q0-31 34-31t34 31v18h-68z" fill="#82a88c"/>
+  <rect x="142" y="158" width="116" height="74" rx="15" fill="#70977a"/>
+  <path d="M142 174h116" stroke="#3c634c" stroke-width="7"/>
+  <path d="M127 145q-18 26-9 70M273 145q18 26 9 70" fill="none" stroke="#355c45" stroke-width="10" stroke-linecap="round"/>
+  <text x="200" y="292" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#355c45">TRAVEL BACKPACK</text>
+</svg>

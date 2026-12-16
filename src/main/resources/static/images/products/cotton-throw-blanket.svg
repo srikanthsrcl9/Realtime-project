@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Cotton throw blanket">
+  <rect width="400" height="320" rx="24" fill="#eee7df"/>
+  <path d="M92 106q34-30 68 0t68 0 68 0v118q-34 30-68 0t-68 0-68 0z" fill="#b97578"/>
+  <path d="M92 135h204M92 167h204M92 199h204" stroke="#e6b6ad" stroke-width="8" opacity=".8"/>
+  <path d="M111 224v24M139 224v24M167 224v24M195 224v24M223 224v24M251 224v24M279 224v24" stroke="#8d555e" stroke-width="5" stroke-linecap="round"/>
+  <text x="200" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#68434a">COTTON THROW BLANKET</text>
+</svg>

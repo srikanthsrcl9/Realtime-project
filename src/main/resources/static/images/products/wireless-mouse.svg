@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Wireless mouse">
+  <rect width="400" height="320" rx="24" fill="#f3e7dd"/>
+  <path d="M200 65c-49 0-78 36-78 91v37c0 47 31 77 78 77s78-30 78-77v-37c0-55-29-91-78-91z" fill="#c46b48"/>
+  <path d="M200 68v78" stroke="#f4c2a9" stroke-width="7"/>
+  <path d="M127 151h146" stroke="#a75437" stroke-width="4" opacity=".8"/>
+  <rect x="188" y="90" width="24" height="39" rx="12" fill="#f4c2a9"/>
+  <text x="200" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#663d31">WIRELESS MOUSE</text>
+</svg>
