@@ -22,7 +22,7 @@ The Compose stack starts the app, MySQL, Redis, RabbitMQ, and Redash (with its s
 
 The app's port 8080 is published on all host interfaces. For remote access, use `http://<server-public-ip>:8080` and allow inbound TCP port 8080 only from trusted IP addresses in the host or cloud firewall. The other published service ports remain bound to localhost.
 
-The application creates/updates its MySQL schema via Hibernate and seeds roles and sample catalog data. It also creates the configured local admin account if absent; use `APP_SEED_ADMIN_EMAIL` and `APP_SEED_ADMIN_PASSWORD` from `.env` to set its credentials. Public registration only assigns the CUSTOMER role.
+The application creates/updates its MySQL schema via Hibernate and idempotently seeds a 15-product sample catalog across four categories, with locally served SVG images under `src/main/resources/static/images/products`. The same catalog is included in `database/schema.sql`. It also creates the configured local admin account if absent; use `APP_SEED_ADMIN_EMAIL` and `APP_SEED_ADMIN_PASSWORD` from `.env` to set its credentials. Public registration only assigns the CUSTOMER role.
 
 Redash's `redash-init` service initializes its PostgreSQL metadata schema automatically. On first visit, complete Redash's initial administrator setup. Then add a MySQL data source with host `mysql`, port `3306`, database `shop_db`, and the `REDASH_MYSQL_USER` / `REDASH_MYSQL_PASSWORD` credentials from `.env`; the MySQL init script grants this account read-only access. Redis, RabbitMQ, MySQL, and Redash metadata ports are published only on localhost.
 

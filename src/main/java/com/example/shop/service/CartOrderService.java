@@ -131,7 +131,8 @@ public class CartOrderService {
 
     private OrderResponse orderDto(PurchaseOrder order) {
         List<OrderLineResponse> items = order.getItems().stream().map(item -> new OrderLineResponse(
-                item.getProduct().getId(), item.getProduct().getName(), item.getUnitPrice(), item.getQuantity(),
+                item.getProduct().getId(), item.getProduct().getName(), item.getProduct().getImageUrl(),
+                item.getUnitPrice(), item.getQuantity(),
                 item.getUnitPrice().multiply(BigDecimal.valueOf(item.getQuantity())))).toList();
         return new OrderResponse(order.getId(), order.getStatus().name(), order.getTotal(), order.getCreatedAt(),
                 order.getUser().getEmail(), items);

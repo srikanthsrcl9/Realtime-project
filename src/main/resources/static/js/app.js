@@ -9,6 +9,17 @@ const state = {
 };
 const modal = () => bootstrap.Modal.getOrCreateInstance(document.getElementById('auth-modal'));
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function productImage(url, name, imageClass, placeholderClass) {
+  if (!url) return `<div class="${placeholderClass}" aria-hidden="true">◇</div>`;
+  return `<img class="${imageClass}" src="${esc(url)}" alt="${esc(name)}" onerror="showImagePlaceholder(this, '${placeholderClass}')">`;
+}
+function showImagePlaceholder(image, placeholderClass) {
+  const placeholder = document.createElement('div');
+  placeholder.className = placeholderClass;
+  placeholder.setAttribute('aria-hidden', 'true');
+  placeholder.textContent = '◇';
+  image.replaceWith(placeholder);
+}
 async function api(url, options = {}) {
   const headers = {'Content-Type':'application/json', ...(options.headers || {})};
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
@@ -72,7 +83,7 @@ async function loadProducts() {
     const list = document.getElementById('products');
     list.innerHTML = products.length ? products.map(p => `
       <div class="col-6 col-lg-3"><article class="card product-card">
-        ${p.imageUrl ? `<img class="card-img-top product-image" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;>◇</div>'">` : '<div class="product-placeholder">◇</div>'}
+        ${productImage(p.imageUrl, p.name, 'card-img-top product-image', 'product-placeholder')}
         <div class="card-body d-flex flex-column"><small class="text-secondary">${esc(p.categoryName)}</small>
           <h3 class="h6 mt-1">${esc(p.name)}</h3><p class="small text-secondary flex-grow-1">${esc(p.description || '')}</p>
           <div class="d-flex justify-content-between align-items-center"><strong>$${Number(p.price).toFixed(2)}</strong>
@@ -104,7 +115,7 @@ async function showCart() {
   if (!state.token) { openAuth(); return; }
   try {
     const cart = await api('/api/cart'); updateCartCount(cart);
-    const rows = cart.items.map(item => `<tr><td>${esc(item.name)}</td><td>$${Number(item.unitPrice).toFixed(2)}</td>
+    const rows = cart.items.map(item => `<tr><td><div class="d-flex align-items-center gap-2">${productImage(item.imageUrl, item.name, 'cart-product-image', 'product-thumbnail-placeholder')}<span>${esc(item.name)}</span></div></td><td>$${Number(item.unitPrice).toFixed(2)}</td>
       <td><input aria-label="Quantity" class="form-control form-control-sm quantity-input" type="number" min="1" value="${item.quantity}" onchange="changeQuantity(${item.productId}, this.value)"></td>
       <td>$${Number(item.subtotal).toFixed(2)}</td><td><button class="btn btn-sm btn-outline-danger" onclick="removeItem(${item.productId})">Remove</button></td></tr>`).join('');
     showPanel('Your cart', `<div class="table-responsive bg-white rounded p-3"><table class="table align-middle"><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="text-center text-secondary py-4">Your cart is empty</td></tr>'}</tbody></table>
@@ -127,7 +138,7 @@ async function showOrders() {
   try {
     const orders = await api('/api/orders/my');
     const html = orders.length ? orders.map(o => `<article class="admin-section"><div class="d-flex justify-content-between"><strong>Order #${o.id}</strong><span class="badge text-bg-secondary">${esc(o.status)}</span></div>
-      <small class="text-secondary">${new Date(o.createdAt).toLocaleString()}</small><ul class="mt-3">${o.items.map(i => `<li>${esc(i.name)} × ${i.quantity} — $${Number(i.subtotal).toFixed(2)}</li>`).join('')}</ul><strong>Total: $${Number(o.total).toFixed(2)}</strong></article>`).join('') : '<p>You have not placed any orders yet.</p>';
+      <small class="text-secondary">${new Date(o.createdAt).toLocaleString()}</small><ul class="mt-3 list-unstyled">${o.items.map(i => `<li class="d-flex align-items-center gap-2 mb-2">${productImage(i.imageUrl, i.name, 'order-product-image', 'product-thumbnail-placeholder')}<span>${esc(i.name)} × ${i.quantity} — $${Number(i.subtotal).toFixed(2)}</span></li>`).join('')}</ul><strong>Total: $${Number(o.total).toFixed(2)}</strong></article>`).join('') : '<p>You have not placed any orders yet.</p>';
     showPanel('Order history', html);
   } catch (error) { notify(error.message); }
 }

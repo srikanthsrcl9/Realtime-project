@@ -28,7 +28,7 @@ public final class ApiDtos {
     public record CartLineResponse(Long productId, String name, String imageUrl, BigDecimal unitPrice,
                                    Integer quantity, BigDecimal subtotal) {}
     public record CartResponse(Long id, List<CartLineResponse> items, BigDecimal total) {}
-    public record OrderLineResponse(Long productId, String name, BigDecimal unitPrice, Integer quantity,
+    public record OrderLineResponse(Long productId, String name, String imageUrl, BigDecimal unitPrice, Integer quantity,
                                     BigDecimal subtotal) {}
     public record OrderResponse(Long id, String status, BigDecimal total, Instant createdAt,
                                 String customerEmail, List<OrderLineResponse> items) {}
